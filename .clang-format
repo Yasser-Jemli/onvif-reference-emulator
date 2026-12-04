@@ -1,0 +1,47 @@
+# Formatting rules (docs/CODING_STYLE.md). Requires clang-format 14 or later.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++17
+
+IndentWidth: 4
+ColumnLimit: 100
+AccessModifierOffset: -4
+NamespaceIndentation: None
+FixNamespaceComments: true
+
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# Functions: opening brace on its own line. Everything else: same line.
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterClass: false
+  AfterStruct: false
+  AfterEnum: false
+  AfterNamespace: false
+  AfterControlStatement: Never
+  BeforeElse: false
+  BeforeCatch: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: Never
+AlwaysBreakTemplateDeclarations: Yes
+
+# Include groups (CODING_STYLE.md §3): matching header, standard library,
+# third-party libraries, project headers.
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<[a-z_]+>$'        # C++ standard library: <string>, <vector>
+    Priority: 2
+  - Regex: '^<.*>$'             # third-party: <CLI/CLI.hpp>, <gtest/gtest.h>
+    Priority: 3
+  - Regex: '^".*"$'             # project: "core/version.hpp"
+    Priority: 4
+IncludeIsMainRegex: '(_test)?$'
+SortIncludes: CaseSensitive
+...

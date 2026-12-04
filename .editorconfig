@@ -1,0 +1,32 @@
+# Editor settings shared by all editors and IDEs. https://editorconfig.org
+#
+# These basic rules (encoding, line endings, indentation, trailing whitespace)
+# apply while you type, in any language. C++ layout itself is handled by
+# .clang-format.
+#
+# Editor support:
+#   Built in, nothing to install:
+#     - JetBrains IDEs (CLion, IntelliJ, ...)
+#     - Visual Studio 2017 and later
+#     - Neovim 0.9 and later
+#     - GitHub (file view and web editor)
+#   Needs a plugin or extension:
+#     - VS Code: install "EditorConfig for VS Code" (extension id: EditorConfig.EditorConfig)
+#     - Vim, Emacs, Sublime Text, Eclipse: see https://editorconfig.org/#download
+#
+# Without support, an editor ignores this file; CI formatting checks still apply.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

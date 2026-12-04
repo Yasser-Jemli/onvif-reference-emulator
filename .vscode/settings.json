@@ -1,0 +1,50 @@
+// Project settings for VS Code and VS Code based editors (Antigravity, Cursor,
+// VSCodium, ...), shared by everyone who opens this folder.
+// Only project-wide settings belong here; personal preferences (theme, font,
+// keybindings) go in your own user settings.
+{
+    // --- CMake Tools ---------------------------------------------------------
+    // Use CMakePresets.json: pick a preset (debug, release, asan, ci) from the
+    // status bar, then build and run tests from there.
+    "cmake.useCMakePresets": "always",
+    // Configure automatically when the folder is opened or CMakeLists.txt changes.
+    "cmake.configureOnOpen": true,
+
+    // --- C++ language support: clangd ---------------------------------------
+    // clangd reads the project's .clangd file to find compile_commands.json.
+    "clangd.arguments": [
+        // Index the whole project in the background, so Find References and
+        // Go to Definition work across files you have not opened yet.
+        "--background-index",
+        // Do not add #include lines automatically when completing a name;
+        // includes are chosen by hand (docs/CODING_STYLE.md §3).
+        "--header-insertion=never",
+        // Ask the real compiler from compile_commands.json for its standard
+        // library include paths, instead of letting clangd guess. Without this,
+        // clangd can pick a partially installed newer GCC and report
+        // "'iostream' file not found". Only compilers matching these patterns
+        // are ever run.
+        "--query-driver=/usr/bin/c++,/usr/bin/g++*,/usr/bin/clang++*,/usr/local/bin/g++*,/usr/local/bin/clang++*"
+    ],
+    // If Microsoft's C/C++ extension is also installed (VS Code only), turn off
+    // its IntelliSense so the two do not fight. Its debugger keeps working.
+    "C_Cpp.intelliSenseEngine": "disabled",
+
+    // --- Formatting -----------------------------------------------------------
+    // Format C++ files with the project's .clang-format on every save, so code
+    // always passes the CI formatting check.
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    },
+
+    // --- Files ----------------------------------------------------------------
+    // Hide build output from search results (it stays visible in the explorer).
+    "search.exclude": {
+        "build/": true
+    },
+    // CMake template files are C++ headers in disguise.
+    "files.associations": {
+        "*.hpp.in": "cpp"
+    }
+}
