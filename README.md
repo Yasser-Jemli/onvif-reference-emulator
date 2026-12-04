@@ -43,7 +43,22 @@ Why each was chosen is recorded in the [Architecture Decision Records](docs/adr/
 
 ## Building
 
-Not available yet. Build instructions arrive with the CMake skeleton (Phase 0).
+Linux (Ubuntu 22.04 or later):
+
+```sh
+sudo apt install build-essential cmake ninja-build git
+
+git clone https://github.com/Yasser-Jemli/onvif-reference-emulator.git
+cd onvif-reference-emulator
+
+cmake --preset debug          # configure (downloads CLI11 and GoogleTest the first time)
+cmake --build --preset debug  # compile
+ctest --preset debug          # run the unit tests
+
+./build/debug/src/app/onvif-emulator --version
+```
+
+Other presets: `release`, `asan` (AddressSanitizer and UBSan), and `ci` (warnings are errors).
 
 ## Disclaimer
 

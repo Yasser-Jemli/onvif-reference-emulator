@@ -1,0 +1,16 @@
+// Extensions recommended for working on this project in VS Code and VS Code
+// based editors (Antigravity, Cursor, VSCodium, ...).
+// When you open the folder, the editor offers to install any that are missing.
+// You can also see them in the Extensions view under "Recommended".
+{
+    "recommendations": [
+        // Applies .editorconfig (indentation, line endings, final newline).
+        "EditorConfig.EditorConfig",
+        // C++ language server: Go to Definition, completion, errors, formatting
+        // with .clang-format. Works in every VS Code based editor, unlike
+        // Microsoft's C/C++ extension, which only runs in Microsoft's VS Code.
+        "llvm-vs-code-extensions.vscode-clangd",
+        // CMake integration: understands CMakePresets.json, builds and runs tests.
+        "ms-vscode.cmake-tools"
+    ]
+}

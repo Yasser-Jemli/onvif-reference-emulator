@@ -1,0 +1,16 @@
+# Configuration for clangd, the C++ language server used for code navigation
+# (Go to Definition, Find References), completion and error highlighting.
+# Read by any clangd-based editor: VS Code, Antigravity, Cursor, VSCodium,
+# Neovim, Emacs, Zed, ... https://clangd.llvm.org/config
+#
+# clangd needs to know how each file is compiled. CMake writes that
+# information to compile_commands.json when you configure (see
+# CMAKE_EXPORT_COMPILE_COMMANDS in CMakeLists.txt). Run `cmake --preset debug`
+# once after cloning, otherwise clangd cannot find our headers.
+#
+# If clangd reports "'iostream' file not found", start clangd with
+# --query-driver=/usr/bin/c++,/usr/bin/g++* (a command-line option, it cannot
+# be set in this file). The VS Code settings in .vscode/settings.json already
+# do this; in other editors, add it to the clangd command line.
+CompileFlags:
+  CompilationDatabase: build/debug

@@ -20,11 +20,13 @@ Requirement references such as "T §7.5" point to the ONVIF Profile T Specificat
 Set up the project so that every later step is cheap and consistent.
 
 - [x] Architecture, roadmap, coding style, contributing guide, first ADRs
-- [ ] CMake skeleton: one library per layer plus the `onvif-emulator` executable
-- [ ] `.clang-format`, `.clang-tidy`, `.editorconfig`
+- [x] CMake skeleton: one library per layer plus the `onvif-emulator` executable, CMake presets
+- [x] `.clang-format`, `.editorconfig`
+- [ ] `.clang-tidy`
 - [ ] GitHub Actions: build and test with GCC and Clang, format check, AddressSanitizer/UBSan build
 - [ ] `third_party/onvif-specs` submodule pinned to `26.06`
-- [ ] Logging (spdlog), command-line parsing (CLI11), JSON config loading (nlohmann/json)
+- [x] Command-line parsing (CLI11)
+- [ ] Logging (spdlog), JSON config loading (nlohmann/json)
 - [ ] `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, official text)
 
 **Milestone:** `onvif-emulator --version` builds and runs, and CI is green.
