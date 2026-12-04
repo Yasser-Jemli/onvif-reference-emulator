@@ -11,7 +11,8 @@ explains the rules a tool cannot decide.
 - **C++17**, no compiler extensions. It is supported by GCC ≥ 9, Clang ≥ 10, and MSVC 2019+.
 - Code must build without warnings with `-Wall -Wextra -Wpedantic` (GCC/Clang) and `/W4` (MSVC). CI treats
   warnings as errors.
-- Run `clang-format` before committing. CI rejects unformatted code.
+- Run `tools/format.sh` before committing. It uses the clang-format version pinned in
+  `tools/requirements-dev.txt`. CI rejects unformatted code.
 
 ## 2. Naming
 

@@ -1,5 +1,7 @@
 # onvif-reference-emulator
 
+[![CI](https://github.com/Yasser-Jemli/onvif-reference-emulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Yasser-Jemli/onvif-reference-emulator/actions/workflows/ci.yml)
+
 An open-source, portable **virtual ONVIF device**, written in C++.
 
 The emulator behaves like a real IP camera on the network. Clients can discover it, configure it, stream
@@ -59,6 +61,13 @@ ctest --preset debug          # run the unit tests
 ```
 
 Other presets: `release`, `asan` (AddressSanitizer and UBSan), and `ci` (warnings are errors).
+
+Before committing, format the code with the pinned clang-format:
+
+```sh
+python3 -m pip install --user -r tools/requirements-dev.txt   # once
+tools/format.sh
+```
 
 ## Disclaimer
 

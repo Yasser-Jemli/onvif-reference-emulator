@@ -29,3 +29,27 @@ if(ONVIF_EMU_BUILD_TESTS)
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(googletest)
 endif()
+
+# Treat third-party headers as system headers. Our strict warning flags, and
+# -Werror in CI, apply to our own code only: a warning inside a library we do
+# not own must not fail our build.
+function(onvif_emu_mark_as_system)
+    foreach(target IN LISTS ARGN)
+        if(NOT TARGET ${target})
+            continue()
+        endif()
+        # Properties cannot be set on an alias (CLI11::CLI11), only on the
+        # real target it points to.
+        get_target_property(real ${target} ALIASED_TARGET)
+        if(real)
+            set(target ${real})
+        endif()
+        get_target_property(dirs ${target} INTERFACE_INCLUDE_DIRECTORIES)
+        if(dirs)
+            set_target_properties(${target} PROPERTIES
+                INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${dirs}")
+        endif()
+    endforeach()
+endfunction()
+
+onvif_emu_mark_as_system(CLI11::CLI11 gtest gtest_main gmock gmock_main)

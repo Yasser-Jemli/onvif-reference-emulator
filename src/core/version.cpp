@@ -15,4 +15,4 @@ std::string versionString()
     return text;
 }
 
-}  // namespace onvif_emu::core
+} // namespace onvif_emu::core

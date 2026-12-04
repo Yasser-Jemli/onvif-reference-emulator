@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) the onvif-reference-emulator contributors
+#
+# Continuous integration: runs on every pull request and on every push to main.
+# A pull request can only be merged when all jobs are green (CONTRIBUTING.md).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # allows a manual run from the Actions tab
+
+# Least privilege: the jobs only need to read the code.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Format check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pinned clang-format
+        # pipx is preinstalled on GitHub runners. The version comes from
+        # tools/requirements-dev.txt, the single place where it is pinned.
+        run: pipx install "$(grep '^clang-format==' tools/requirements-dev.txt)"
+
+      - name: Check formatting
+        run: tools/format.sh --check
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false      # let every configuration finish, to see all failures
+      matrix:
+        include:
+          # Oldest supported setup: the compiler of Ubuntu 22.04 LTS.
+          - name: Ubuntu 22.04 / GCC 11
+            os: ubuntu-22.04
+            cc: gcc
+            cxx: g++
+            preset: ci
+          - name: Ubuntu 24.04 / GCC 13
+            os: ubuntu-24.04
+            cc: gcc
+            cxx: g++
+            preset: ci
+          - name: Ubuntu 24.04 / Clang 18
+            os: ubuntu-24.04
+            cc: clang
+            cxx: clang++
+            preset: ci
+          # Memory errors and undefined behaviour (cmake/Sanitizers.cmake).
+          - name: Sanitizers (ASan + UBSan)
+            os: ubuntu-24.04
+            cc: clang
+            cxx: clang++
+            preset: asan
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}

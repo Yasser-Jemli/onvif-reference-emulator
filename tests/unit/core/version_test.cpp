@@ -24,5 +24,5 @@ TEST(Version, VersionStringIsProjectNameThenVersion)
     EXPECT_EQ(versionString(), expected);
 }
 
-}  // namespace
-}  // namespace onvif_emu::core
+} // namespace
+} // namespace onvif_emu::core

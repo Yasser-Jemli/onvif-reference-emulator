@@ -1,0 +1,8 @@
+# Python tools used during development and in CI (not needed to run the emulator).
+# Install them in a virtual environment or with pipx, for example:
+#   python3 -m pip install --user -r tools/requirements-dev.txt
+#
+# clang-format is pinned: different versions format code slightly differently,
+# so everyone (and CI) must use the same one. Version 23 also matches the
+# clangd that VS Code based editors download, which formats on save.
+clang-format==23.1.5

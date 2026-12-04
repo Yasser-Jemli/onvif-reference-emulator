@@ -46,7 +46,8 @@ The project moves **one ONVIF service, one feature at a time**:
 
 ## Pull request checklist
 
-- [ ] CI is green: build, tests, formatting, static analysis, sanitizers
+- [ ] CI is green: format check, GCC and Clang builds (warnings are errors), tests, sanitizers
+- [ ] Code formatted with `tools/format.sh`
 - [ ] New behaviour has unit tests, and integration tests where it is client-visible
 - [ ] Spec references are cited in code comments for non-obvious behaviour
 - [ ] Docs updated: service page, conformance matrix, ADR if a design decision was made
