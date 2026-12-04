@@ -1,6 +1,6 @@
 # ADR-0010: Reference ONVIF WSDL/XSD files through a git submodule
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0011](0011-download-onvif-specs-with-cmake.md)
 - **Date:** 2026-12-04
 
 ## Context

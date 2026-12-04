@@ -23,8 +23,8 @@ Set up the project so that every later step is cheap and consistent.
 - [x] CMake skeleton: one library per layer plus the `onvif-emulator` executable, CMake presets
 - [x] `.clang-format`, `.editorconfig`
 - [ ] `.clang-tidy`
-- [ ] GitHub Actions: build and test with GCC and Clang, format check, AddressSanitizer/UBSan build
-- [ ] `third_party/onvif-specs` submodule pinned to `26.06`
+- [x] GitHub Actions: build and test with GCC and Clang, format check, AddressSanitizer/UBSan build
+- [x] ONVIF specs `26.06` downloaded by CMake into `third_party/onvif-specs` (ADR-0011)
 - [x] Command-line parsing (CLI11)
 - [ ] Logging (spdlog), JSON config loading (nlohmann/json)
 - [ ] `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, official text)
