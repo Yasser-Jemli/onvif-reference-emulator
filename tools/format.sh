@@ -28,7 +28,8 @@ if [[ "$actual" != "$required" ]]; then
          "results may differ from CI." >&2
 fi
 
-mapfile -t files < <(git ls-files '*.cpp' '*.hpp' '*.hpp.in')
+# Tracked files plus new files not added to git yet; ignored files are skipped.
+mapfile -t files < <(git ls-files --cached --others --exclude-standard '*.cpp' '*.hpp' '*.hpp.in')
 
 if [[ "${1:-}" == "--check" ]]; then
     "$clang_format" --dry-run --Werror "${files[@]}"

@@ -26,7 +26,7 @@ Set up the project so that every later step is cheap and consistent.
 - [x] GitHub Actions: build and test with GCC and Clang, format check, AddressSanitizer/UBSan build
 - [x] ONVIF specs `26.06` downloaded by CMake into `third_party/onvif-specs` (ADR-0011)
 - [x] Command-line parsing (CLI11)
-- [ ] Logging (spdlog), JSON config loading (nlohmann/json)
+- [x] Logging (spdlog), JSON config loading (nlohmann/json), `config/default.json`
 - [ ] `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, official text)
 
 **Milestone:** `onvif-emulator --version` builds and runs, and CI is green.

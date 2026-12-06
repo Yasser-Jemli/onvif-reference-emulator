@@ -65,6 +65,7 @@ Every source file starts with the licence header:
 | A client sent something invalid, or the operation is not allowed | Throw `soap::OnvifFault` with the spec's subcode (for example `ter:InvalidArgVal`, `ter:NoProfile`). The SOAP layer turns it into a SOAP fault. |
 | A programming error (an invariant is broken) | `assert` in debug builds. Do not try to keep going. |
 | Expected failure of an internal operation (file missing, port busy) | Return `std::optional`, or a result type, and handle it at the call site. |
+| Startup failure that stops the program (invalid configuration file) | Throw an exception derived from `std::runtime_error`, such as `core::ConfigError`, with a message that tells the user what to fix. `main()` catches it, logs it, and exits with an error code. |
 | A callback from a C library (libmicrohttpd, GStreamer) | Catch **every** exception at the callback entry point. No exception may cross into C code. |
 
 Never swallow an error silently. Either handle it, or log it and pass it on.

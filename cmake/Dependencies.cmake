@@ -17,6 +17,21 @@ FetchContent_Declare(CLI11
     GIT_SHALLOW    TRUE)
 FetchContent_MakeAvailable(CLI11)
 
+# spdlog: logging. MIT. Built as a small static library (faster to compile
+# than the header-only mode); it includes its own copy of the fmt library.
+FetchContent_Declare(spdlog
+    GIT_REPOSITORY https://github.com/gabime/spdlog.git
+    GIT_TAG        v1.17.0
+    GIT_SHALLOW    TRUE)
+FetchContent_MakeAvailable(spdlog)
+
+# nlohmann/json: JSON parsing for configuration and state files. MIT.
+# The official release archive (115 KB) instead of the whole git repository.
+FetchContent_Declare(nlohmann_json
+    URL      https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+    URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa)
+FetchContent_MakeAvailable(nlohmann_json)
+
 # GoogleTest: unit tests only, never shipped. BSD-3-Clause.
 if(ONVIF_EMU_BUILD_TESTS)
     FetchContent_Declare(googletest
@@ -52,4 +67,8 @@ function(onvif_emu_mark_as_system)
     endforeach()
 endfunction()
 
-onvif_emu_mark_as_system(CLI11::CLI11 gtest gtest_main gmock gmock_main)
+onvif_emu_mark_as_system(
+    CLI11::CLI11
+    spdlog::spdlog
+    nlohmann_json::nlohmann_json
+    gtest gtest_main gmock gmock_main)

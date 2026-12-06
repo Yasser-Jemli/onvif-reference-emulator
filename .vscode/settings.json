@@ -45,6 +45,8 @@
     },
     // CMake template files are C++ headers in disguise.
     "files.associations": {
-        "*.hpp.in": "cpp"
+        "*.hpp.in": "cpp",
+        // Configuration files allow comments: JSON with Comments.
+        "**/config/*.json": "jsonc"
     }
 }
