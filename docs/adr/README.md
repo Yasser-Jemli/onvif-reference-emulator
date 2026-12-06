@@ -14,4 +14,5 @@ process, and copy [the template](0000-template.md) to add one.
 | [0007](0007-profile-t-first.md) | Target Profile T first; do not target Profile S | Accepted |
 | [0008](0008-testing-strategy.md) | Testing strategy | Accepted |
 | [0009](0009-dependency-management.md) | Dependency management | Accepted |
-| [0010](0010-onvif-specs-as-submodule.md) | Reference ONVIF WSDL/XSD files through a git submodule | Accepted |
+| [0010](0010-onvif-specs-as-submodule.md) | Reference ONVIF WSDL/XSD files through a git submodule | Superseded by 0011 |
+| [0011](0011-download-onvif-specs-with-cmake.md) | Download the ONVIF WSDL/XSD release with CMake | Accepted |

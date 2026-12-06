@@ -91,7 +91,7 @@ tests/
   unit/                  GoogleTest, mirrors src/
   integration/           pytest + zeep, talks to a running emulator
 third_party/
-  onvif-specs/           git submodule of github.com/onvif/specs, pinned to a release tag
+  onvif-specs/           github.com/onvif/specs release, downloaded by CMake (not in git)
 config/                  Example device configurations (JSON)
 docs/
   adr/                   Architecture Decision Records
@@ -161,7 +161,8 @@ the control API or by scripted scenarios, not computed from the pixels.
 ## 9. Spec sources
 
 The WSDL and XSD files come from the official [onvif/specs](https://github.com/onvif/specs) repository.
-It is added as a git submodule pinned to a release tag (tags look like `26.06`; there is no `v` prefix).
-The files are not copied into this repository, because the specifications are published under the ONVIF
+CMake downloads one release archive (tags look like `26.06`; there is no `v` prefix), checks its SHA-256
+checksum, and unpacks it into `third_party/onvif-specs/` (see `cmake/OnvifSpecs.cmake` and ADR-0011).
+The files are not committed to this repository, because the specifications are published under the ONVIF
 no-derivatives licence. The same schemas are used in tests to validate every response the emulator
 produces.

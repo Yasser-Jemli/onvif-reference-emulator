@@ -66,3 +66,6 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# ONVIF specifications, downloaded by CMake (cmake/OnvifSpecs.cmake)
+third_party/onvif-specs/
