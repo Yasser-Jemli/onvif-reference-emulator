@@ -60,6 +60,12 @@ ctest --preset debug          # run the unit tests
 ./build/debug/src/app/onvif-emulator --version
 ```
 
+Run it with a device configuration (every key is documented in [config/default.json](config/default.json)):
+
+```sh
+./build/debug/src/app/onvif-emulator --config config/default.json --log-level debug
+```
+
 Other presets: `release`, `asan` (AddressSanitizer and UBSan), and `ci` (warnings are errors).
 
 Before committing, format the code with the pinned clang-format:

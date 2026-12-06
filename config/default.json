@@ -1,0 +1,29 @@
+// Default configuration of the virtual device.
+//
+//   onvif-emulator --config config/default.json
+//
+// Every key is optional: a missing key keeps its built-in default (the values
+// below). Unknown keys are rejected, so a typo cannot go unnoticed.
+// Comments like these are allowed.
+{
+    // Identity reported by GetDeviceInformation.
+    "device": {
+        "manufacturer": "ONVIF Reference Emulator",
+        "model": "Virtual Camera",
+        "firmwareVersion": "0.1.0",
+        "serialNumber": "0000000001",
+        "hardwareId": "virtual-1"
+    },
+
+    "network": {
+        // IP address to listen on; "0.0.0.0" means every IPv4 interface.
+        "bindAddress": "0.0.0.0",
+        // Port of the ONVIF HTTP services. Ports below 1024 need root on Linux.
+        "httpPort": 8080
+    },
+
+    "logging": {
+        // One of: trace, debug, info, warn, error, off.
+        "level": "info"
+    }
+}

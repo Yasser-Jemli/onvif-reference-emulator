@@ -7,6 +7,8 @@
 include(GoogleTest)
 
 add_executable(onvif_emu_unit_tests
+    unit/core/config_test.cpp
+    unit/core/logging_test.cpp
     unit/core/version_test.cpp
 )
 
@@ -15,6 +17,10 @@ target_link_libraries(onvif_emu_unit_tests
         onvif_emu::core
         GTest::gtest_main   # provides main() for the test executable
 )
+
+# Lets tests find files in the source tree, such as config/default.json.
+target_compile_definitions(onvif_emu_unit_tests
+    PRIVATE ONVIF_EMU_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 onvif_emu_set_warnings(onvif_emu_unit_tests)
 onvif_emu_enable_sanitizers(onvif_emu_unit_tests)

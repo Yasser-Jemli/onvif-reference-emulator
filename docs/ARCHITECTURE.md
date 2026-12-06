@@ -66,6 +66,9 @@ These rules are enforced by CMake target dependencies, so breaking them fails th
    used through a small C++ RAII wrapper. Raw C handles never leak into other layers.
 5. **No global singletons.** Components receive what they need through their constructor. This keeps tests
    simple and leaves the door open to running several virtual devices in one process.
+   The one deliberate exception is logging: loggers come from spdlog's global registry through
+   `core::getLogger("component")`, so that every component can log without a logger being passed
+   through every constructor.
 
 ## 4. Repository layout
 
@@ -154,7 +157,11 @@ the control API or by scripted scenarios, not computed from the pixels.
 ## 8. Configuration and persistence
 
 - A JSON file describes the device at startup: identity, video sources, resolutions, encoders, users, and
-  which optional features are enabled. Several example devices live in `config/`.
+  which optional features are enabled. Several example devices live in `config/`; `config/default.json`
+  documents every key. Every key is optional, unknown keys are rejected (to catch typos), and comments are
+  allowed. The parser is `src/core/config.cpp`.
+- Without `--config`, the built-in defaults are used. The command line overrides the file
+  (for example `--log-level debug`).
 - Changes made through ONVIF (new users, edited profiles) are saved to a state file, so they survive a
   restart, the same way a real device behaves. `SetSystemFactoryDefault` throws the state file away.
 
